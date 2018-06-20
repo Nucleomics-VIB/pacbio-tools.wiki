@@ -77,7 +77,8 @@ ipdSummary aligned_subreads.bam \
 
 ## Find Motifs with motifMaker
 
-This step is parallelised by default (-p)
+REM: This step is parallelised by default (-p is implicit). The command returns some summary info which are redirected to a log file on the last (optional) line.
+
 ```
 motifMaker find \
         -f reference.fasta \

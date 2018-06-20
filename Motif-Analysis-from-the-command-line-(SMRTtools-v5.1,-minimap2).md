@@ -11,6 +11,7 @@ The user will need:
   *REM: Installing these tools is not covered here and should be done using info on the linked pages.*
 
 * a reference assembly file in fasta format, for convenience, a symlink to this file, named *reference.fasta* should be created to point to the original fasta file. Additionally, a *.fai* index should be created using this alias with:
+
     ```
     samtools faidx reference.fasta
     ```
@@ -18,6 +19,7 @@ The user will need:
 * a subread file obtained from the Sequel instrument or *fof* list pointing to several such files
 
 For convenience, a symlink to the bam file should be created and named subreads.bam. A PB index file should be created for this data using:
+
     ```
     pbindex subreads.bam
     ```

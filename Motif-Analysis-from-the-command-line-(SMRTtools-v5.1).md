@@ -8,7 +8,7 @@ The user will need:
 
 * samtools, SMRTtools (part of SMRTLink), [pbbamify](https://github.com/PacificBiosciences/pbbam/wiki/pbbamify), [minimap2](https://github.com/lh3/minimap2)
 
-Installing these tool sis not covered here and should be done using info on the linked pages.
+  Installing these tool sis not covered here and should be done using info on the linked pages.
 
 * a reference assembly file in fasta format, for convenience, a symlink to this file, named *reference.fasta* should be created to point to the original fasta file. Additionally, a *.fai* index should be created using this alias with *samtools faidx*
 
@@ -33,8 +33,6 @@ pbindex aligned_subreads.bam
 
 **[Minimap2](https://github.com/lh3/minimap2)**, developed by Heng Li is much faster than blasr and is increasingly adopted by pacbio long read users. We cannot be sure at this point that minimap2 pmappings are identical to those returned by blasr and perfectly fitted for Motif analysis but it is clear that using minimap2 instead of pbalign/blasr leads to a manyfold decrease in compute time (not measured).
 
-In order to use minimap2, the pbalign process needs to be replaced by several commands to lead to a PB BAM alignment file.
-
 ```
 # we use here 24 threads; adapt to your machine
 thr=24
@@ -45,6 +43,7 @@ minimap2 -ax map-pb reference.fasta subreads.bam -t ${thr} | samtools view -b > 
 
 ### Convert the minimap2 mappings to the official PB BAM standard
 
+When using alternate mappers like minimap2, the alignments need be converted to proper PB BAM alignment file.
 ```
 pbbammify --input=minimap2.bam --output aligned_subreads.bam reference.fasta subreads.bam
 
@@ -96,5 +95,7 @@ motifMaker reprocess \
         -m motifs.csv \
         -o motifs.gff
 ```
+
+## Results
 
 You should end up with *basemods.gff*, *motifs.gff*, and if succesful, *motifs.csv* files. A BigWig file is also created in the 

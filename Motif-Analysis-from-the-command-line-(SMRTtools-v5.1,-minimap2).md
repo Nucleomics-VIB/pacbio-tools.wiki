@@ -18,9 +18,9 @@ The user will need:
 
 * a subread file obtained from the Sequel instrument or *fof* list pointing to several such files
 
-For convenience, a symlink to the bam file should be created and named subreads.bam. A PB index file should be created for this data using:
+  For convenience, a symlink to the bam file should be created and named subreads.bam. A PB index file should be created for this data using:
 
-    ```
+```
     pbindex subreads.bam
     ```
 

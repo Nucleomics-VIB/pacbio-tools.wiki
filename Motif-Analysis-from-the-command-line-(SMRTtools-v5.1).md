@@ -37,13 +37,15 @@ pbindex aligned_subreads.bam
 # we use here 24 threads; adapt to your machine
 thr=24
 
-# align reads to the reference
-minimap2 -ax map-pb reference.fasta subreads.bam -t ${thr} | samtools view -b > minimap2.bam
+# align reads to the reference and convert output to BAM
+minimap2 -ax map-pb reference.fasta subreads.bam -t ${thr} \
+    | samtools view -b > minimap2.bam
 ```
 
 ### Convert the minimap2 mappings to the official PB BAM standard
 
 When using alternate mappers like minimap2, the alignments need be converted to proper PB BAM alignment file.
+
 ```
 pbbammify --input=minimap2.bam --output aligned_subreads.bam reference.fasta subreads.bam
 

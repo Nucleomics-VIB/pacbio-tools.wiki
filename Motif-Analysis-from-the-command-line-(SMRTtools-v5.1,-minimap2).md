@@ -1,4 +1,4 @@
-NB: This page was adapted from **[Ben Learch's earlier page](https://github.com/ben-lerch/BaseMod-3.0)**
+NB: This page was adapted from **[Ben Learch's earlier page](https://github.com/ben-lerch/BaseMod-3.0 target="_blank")**
 
 The commands have been modified in order to comply to the latest syntax (5.1) and may not work with future versions.
 

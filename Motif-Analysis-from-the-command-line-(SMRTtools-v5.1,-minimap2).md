@@ -12,13 +12,13 @@ The user will need:
 
 * a reference assembly file in fasta format, for convenience, a symlink to this file, named *reference.fasta* should be created to point to the original fasta file. Additionally, a *.fai* index should be created using this alias with:
 
-  samtools faidx reference.fasta
+  _samtools faidx reference.fasta_
 
 * a subread file obtained from the Sequel instrument or *fof* list pointing to several such files
 
   For convenience, a symlink to the bam file should be created and named subreads.bam. A PB index file should be created for this data using:
 
-  pbindex subreads.bam
+  _pbindex subreads.bam_
 
 ## Map the subreads to the reference fasta file using pbalign (slow!!!)
 

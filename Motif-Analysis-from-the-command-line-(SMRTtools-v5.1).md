@@ -84,7 +84,8 @@ motifMaker find \
         -g basemods.gff \
         -m 30 \
         -o motifs.csv \
-        -p
+        -p \
+        2>&1 | tee -a motifMaker_find_log.txt
 ```
 
 ## Analyse and refine Motifs with motifMaker

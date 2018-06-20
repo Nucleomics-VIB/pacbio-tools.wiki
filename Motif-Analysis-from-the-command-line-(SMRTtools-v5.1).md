@@ -8,7 +8,7 @@ The user will need:
 
 * samtools, SMRTtools (part of SMRTLink), [pbbamify](https://github.com/PacificBiosciences/pbbam/wiki/pbbamify), [minimap2](https://github.com/lh3/minimap2)
 
-  *Installing these tools is not covered here and should be done using info on the linked pages.*
+  *REM: Installing these tools is not covered here and should be done using info on the linked pages.*
 
 * a reference assembly file in fasta format, for convenience, a symlink to this file, named *reference.fasta* should be created to point to the original fasta file. Additionally, a *.fai* index should be created using this alias with *samtools faidx*
 

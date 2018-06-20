@@ -46,6 +46,8 @@ minimap2 -ax map-pb reference.fasta subreads.bam -t ${thr} \
 
 When using alternate mappers like minimap2, the alignments need be converted to proper PB BAM alignment file.
 
+![pbbamify](https://raw.githubusercontent.com/pbjd/img/master/pbbamify_flow.png)
+
 ```
 pbbammify --input=minimap2.bam --output aligned_subreads.bam reference.fasta subreads.bam
 

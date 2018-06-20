@@ -44,7 +44,7 @@ minimap2 -ax map-pb reference.fasta subreads.bam -t ${thr} \
 
 ### Convert the minimap2 mappings to the official PB BAM standard
 
-When using alternate mappers like minimap2, the alignments need be converted to proper PB BAM alignment file.
+When using alternate mappers like minimap2, the alignments need be converted to proper PB BAM alignment file using _[pbbamify](https://github.com/PacificBiosciences/pbbam/wiki/pbbamify)_.
 
 ![pbbamify](https://raw.githubusercontent.com/pbjd/img/master/pbbamify_flow.png)
 

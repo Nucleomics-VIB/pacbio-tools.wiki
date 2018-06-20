@@ -108,4 +108,4 @@ motifMaker reprocess \
 
 ## Results
 
-You should end up with *basemods.gff*, *motifs.gff*, and if succesful, *motifs.csv* files. A BigWig file is also created in the 
+You should end up with, among other files, *basemods.gff*, *motifs.gff*, and if succesful, *motifs.csv* files. A BigWig file is also created for genome browser visualisation.

@@ -1,4 +1,4 @@
-NB: This page was adapted from **[Ben Learch's earlier page](https://github.com/ben-lerch/BaseMod-3.0){:target="_blank"}**
+NB: This page was adapted from **[Ben Learch's earlier page](https://github.com/ben-lerch/BaseMod-3.0)**
 
 The commands have been modified in order to comply to the latest syntax (5.1) and may not work with future versions.
 
@@ -6,7 +6,7 @@ The commands have been modified in order to comply to the latest syntax (5.1) an
 
 The user will need:
 
-* samtools, SMRTtools (part of SMRTLink), [pbbamify](https://github.com/PacificBiosciences/pbbam/wiki/pbbamify), [minimap2](https://github.com/lh3/minimap2){:target="_blank"}
+* samtools, SMRTtools (part of SMRTLink), [pbbamify](https://github.com/PacificBiosciences/pbbam/wiki/pbbamify), [minimap2](https://github.com/lh3/minimap2)
 
   *REM: Installing these tools is not covered here and should be done using info on the linked pages.*
 
@@ -35,7 +35,7 @@ pbindex aligned_subreads.bam
 
 ### Use another mapper than with pbalign (blasr) : minimap2
 
-**[Minimap2](https://github.com/lh3/minimap2){:target="_blank"}**, developed by Heng Li is much faster than blasr and is increasingly adopted by pacbio long read users. We cannot be sure at this point that minimap2 mappings are identical to those returned by blasr and perfectly fitted for Motif analysis but it is clear that using minimap2 instead of pbalign/blasr leads to a manyfold decrease in compute time (not measured).
+**[Minimap2](https://github.com/lh3/minimap2)**, developed by Heng Li is much faster than blasr and is increasingly adopted by pacbio long read users. We cannot be sure at this point that minimap2 mappings are identical to those returned by blasr and perfectly fitted for Motif analysis but it is clear that using minimap2 instead of pbalign/blasr leads to a manyfold decrease in compute time (not measured).
 
 ```
 # we use here 24 threads; adapt to your machine
@@ -48,7 +48,7 @@ minimap2 -ax map-pb reference.fasta subreads.bam -t ${thr} \
 
 ### Convert the minimap2 mappings to the official PB BAM standard
 
-When using alternate mappers like minimap2, the alignments need be converted to proper PB BAM alignment file using _[pbbamify](https://github.com/PacificBiosciences/pbbam/wiki/pbbamify){:target="_blank"}_.
+When using alternate mappers like minimap2, the alignments need be converted to proper PB BAM alignment file using _[pbbamify](https://github.com/PacificBiosciences/pbbam/wiki/pbbamify)_.
 
 ![pbbamify](https://raw.githubusercontent.com/pbjd/img/master/pbbamify_flow.png)
 
@@ -61,9 +61,9 @@ pbindex aligned_subreads.bam
 
 ## Find modifications with the kinetic tools
 
-Some additional parameters were added to the command based on the manpage (default values used below). They, and many others, might be tuned in your specific cases to get better results. The command below does not work when pairing with a control sample, => **[Read the doc](https://github.com/PacificBiosciences/kineticsTools/blob/master/doc/manual.rst){:target="_blank"}**.
+Some additional parameters were added to the command based on the manpage (default values used below). They, and many others, might be tuned in your specific cases to get better results. The command below does not work when pairing with a control sample, => **[Read the doc](https://github.com/PacificBiosciences/kineticsTools/blob/master/doc/manual.rst)**.
 
-NB: "--bigwig basemods.wig" is optional and leads to the addition of a BigWig file ready for visualisation in [SMRTView](https://github.com/PacificBiosciences/DevNet/wiki/SMRT-View){:target="_blank"} or genome browsers.
+NB: "--bigwig basemods.wig" is optional and leads to the addition of a BigWig file ready for visualisation in [SMRTView](https://github.com/PacificBiosciences/DevNet/wiki/SMRT-View) or genome browsers.
 
 ```
 # pvalue default to 0.01 but the original page decreased it and so do we

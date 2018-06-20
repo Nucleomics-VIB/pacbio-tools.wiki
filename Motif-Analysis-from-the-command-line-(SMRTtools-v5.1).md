@@ -1,6 +1,6 @@
 NB: This page was adapted from **[Ben Learch's earlier page](https://github.com/ben-lerch/BaseMod-3.0)**
 
-The commands have been modified in order to comply to the latest syntax (5.1) and may not keep working with future versions.
+The commands have been modified in order to comply to the latest syntax (5.1) and may not work with future versions.
 
 ## Check dependencies and Collect data needed for the analysis
 
@@ -8,7 +8,7 @@ The user will need:
 
 * samtools, SMRTtools (part of SMRTLink), [pbbamify](https://github.com/PacificBiosciences/pbbam/wiki/pbbamify), [minimap2](https://github.com/lh3/minimap2)
 
-  Installing these tool sis not covered here and should be done using info on the linked pages.
+  *Installing these tools is not covered here and should be done using info on the linked pages.*
 
 * a reference assembly file in fasta format, for convenience, a symlink to this file, named *reference.fasta* should be created to point to the original fasta file. Additionally, a *.fai* index should be created using this alias with *samtools faidx*
 

@@ -63,7 +63,7 @@ pbindex aligned_subreads.bam
 
 Some additional parameters were added to the command based on the manpage (default values used below). They, and many others, might be tuned in your specific cases to get better results. The command below does not work when pairing with a control sample, => **[Read the doc](https://github.com/PacificBiosciences/kineticsTools/blob/master/doc/manual.rst)**.
 
-NB: "--bigwig basemods.wig" is optional and leads to the addition of a BigWig file ready for visualisation in genome browsers.
+NB: "--bigwig basemods.wig" is optional and leads to the addition of a BigWig file ready for visualisation in [SMRTView[(https://github.com/PacificBiosciences/DevNet/wiki/SMRT-View) or genome browsers.
 
 ```
 # pvalue default to 0.01 but the original page decreased it and so do we

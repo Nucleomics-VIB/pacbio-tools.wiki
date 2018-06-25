@@ -6,7 +6,7 @@ The commands have been modified in order to comply to the latest syntax (5.1) an
 
 The user will need:
 
-* samtools, SMRTtools (part of SMRTLink), [pbbamify](https://github.com/PacificBiosciences/pbbam/wiki/pbbamify), [minimap2](https://github.com/lh3/minimap2)
+* samtools, SMRTtools ([part of **SMRTLink**](https://www.pacb.com/support/software-downloads/)), [pbbamify](https://github.com/PacificBiosciences/pbbam/wiki/pbbamify), [minimap2](https://github.com/lh3/minimap2)
 
   *REM: Installing these tools is not covered here and should be done using info on the linked pages.*
 

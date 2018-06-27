@@ -20,9 +20,12 @@ After completion, copy the resulting fasta assembly file to the local folder or 
 
 **Canu** and DOC can be obtained from http://canu.readthedocs.io/en/latest/quick-start.html
 
-Assemble using canu and default parameters
+Assemble using canu and default parameters and fasta formatted subreads 
 
 ```
+# convert BAM to fasta
+samtools fasta ${subreads} > subreads.fasta
+
 canu -p canu_asm \
     -d ecoli \
     genomeSize=5m \
@@ -31,14 +34,6 @@ canu -p canu_asm \
 ```
 
 After completion, copy the resulting fasta assembly file to the local folder or link it as **raw_assembly.fasta**
-
-### Convert subreadbam to fastq using bamtools
-
-The raw subreads will be used to map to the obtained assembly and guide the polishing step.
-
-```
-samtools fasta ${subreads} > subreads.fasta
-```
 
 ### polish reads using CCS
 

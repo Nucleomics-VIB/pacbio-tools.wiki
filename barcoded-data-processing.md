@@ -10,10 +10,11 @@ samtools view ${bc_subreads} | \
 # extract original header
 samtools view -H ${bc_subreads} > header.sam
 
-# add header to each subset
+# add header to each subset, sort, index, save as bam, and delete sam raw data
 for s in split_bc.*.sam; do
 cat header.sam ${s} | samtools view -Sb - | samtools sort -n - > ${s%.sam}.bam && \
-samtools index ${s%.sam}.bam
+samtools index ${s%.sam}.bam && \
+rm plit_bc.*.sam
 done
 ```
 The result are N indexed bam files with in each the extracted reads for one barcode

@@ -99,7 +99,7 @@ ln -s canu_circlator_results/ circlator_asm.fasta
 
 Information comes from https://flowersoftheocean.wordpress.com/2018/04/16/polishing-pacbio-assemblies-with-arrow-and-pilon/
 
-1. map ccs-polished reads to the circlator assembly with blasr / bwa-mem / minimap3
+#### Map ccs-polished reads to the circlator assembly with blasr / bwa-mem / minimap3
 
 We use here **minimap2** which is faster and considered good by the community.
 
@@ -112,7 +112,7 @@ minimap2 -x map-pb \
     samtools -Sb -h - > mapped-Ecoli_8plex_ccs.bam
 ```
 
-2. polish with arrow
+#### Polish with arrow
 
 [Pilon](http://www.broadinstitute.org/software/pilon/), could also be used here (not done)
 

@@ -32,7 +32,7 @@ canu -p canu_asm \
     minReadLength=1000 \
     -pacbio-raw subreads.fasta
 
-ln -s canu_ecoli/cscaffolds.fasta raw_assembly.fasta
+ln -s canu_ecoli/scaffolds.fasta raw_assembly.fasta
 ```
 
 After completion, copy/link the resulting fasta assembly file to the local folder or link it as **raw_assembly.fasta**
@@ -76,13 +76,14 @@ circlator all raw_assembly.fasta ccs_polished_reads.fasta circlator_results
 # link the final circlator assembly to local folder
 ln -s circlator_results/ circlator_asm.fasta
 ```
+
 ### Alt | run **circlator** using **canu** as mapper
 
 ```
 circlator all --assembler canu polished_assembly.fasta ccs_polished_reads.fasta canu_circlator_results
 
-# copy results to local folder
-cp circlator_results/ circlator_asm.fasta
+# link the final circlator assembly to local folder
+ln -s canu_circlator_results/ circlator_asm.fasta
 ````
 
 ### Polish final assembly with Arrow and ccs-polished reads
@@ -90,6 +91,8 @@ cp circlator_results/ circlator_asm.fasta
 Information comes from https://flowersoftheocean.wordpress.com/2018/04/16/polishing-pacbio-assemblies-with-arrow-and-pilon/
 
 1. map ccs-polished reads to the circlator assembly with blasr / bwa-mem / minimap3
+
+We use here **minimap2** which is faster and considered good by the community.
 
 ```
 minimap2 -x map-pb \
@@ -103,6 +106,8 @@ minimap2 -x map-pb \
 2. polish with arrow
 
 [Pilon](http://www.broadinstitute.org/software/pilon/), could also be used here (not done)
+
+**Arrow** uses the mapping information and CCS reads sequence to correct the assembly. Several output are produced which can be used by different downstream tools.
 
 ```
 arrow mapped-Ecoli_8plex_ccs.bam \

@@ -32,7 +32,7 @@ canu -p canu_asm \
     minReadLength=1000 \
     -pacbio-raw subreads.fasta
 
-ln -s canu_ecoli/scaffolds.fasta raw_assembly.fasta
+ln -s canu_ecoli/canu_asm.contigs.fasta raw_assembly.fasta
 ```
 
 After completion, copy/link the resulting fasta assembly file to the local folder or link it as **raw_assembly.fasta**

@@ -39,8 +39,10 @@ The results are 'N' sorted and indexed PB-BAM files containing each the extracte
 Provided the BAM was barcoded and that a companion subreadset.xml is present next to it, one can run the following PB command.
 
 ```
-outdir=demultiplex
-dataset split --barcodes --outdir ${outdir} Ecoli_8plex_subreadset.xml
+myxml=Ecoli_8plex_subreadset.xml
+outdir=Ecoli_8plex_demultiplex
+mkdir -p ${outdir}
+dataset split --barcodes --outdir ${outdir} ${myxml}
 # the command creates 'N' subreads_barcoded.chunk<N>.subreadset.xml files
 
 # create subset BAM files from each produced subreads_barcoded.chunk<N>.subreadset.xml
@@ -49,7 +51,7 @@ dataset consolidate subreads_barcoded.chunk${i}.subreadset.xml subreads_${i}.bam
 done
 ```
 
-The result will be 'N' xml files, one for each barcode pair and 'N' matched BAM files.
+The result will be 'N' xml files and 'N' matched BAM files, one for each barcode pair.
 
 ### Import barcode data into SMRT Link
 

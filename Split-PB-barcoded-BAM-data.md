@@ -64,7 +64,7 @@ bc_subreads=my.barcoded.subreads.bam
 dataset create --type SubreadSet --name ${bc_subreads%.bam} ${bc_subreads%.bam}.xml ${bc_subreads}
 
 # upload to SMRTLink
-pbservice import-dataset --host $SMRT_HOST --port ${SMRT_PORT} ${bc_subreads%.bam}.xml
+pbservice import-dataset --host $SMRT_HOST --port $SMRT_PORT ${bc_subreads%.bam}.xml
 ```
 
 ### Import barcode subsets into SMRT Link
@@ -87,7 +87,7 @@ for b in split_bc.*.bam; do
 dataset create --type SubreadSet --name ${b%.bam} ${b%.bam}.xml ${b}
 
 # upload to SMRTLink
-pbservice import-dataset --host $SMRT_HOST --port ${SMRT_PORT} ${b%.bam}.xml
+pbservice import-dataset --host $SMRT_HOST --port $SMRT_PORT ${b%.bam}.xml
 
 done
 ```

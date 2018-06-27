@@ -45,6 +45,9 @@ CCS reads are internal consensus sequences derived from each ZMVW and have the h
 If the CCS analysis was done under SMRT-LInk, one fasta per barcode pair will be produced (+ one for no-barcodes). These files can be merged into one fasta file and used for correction below.
 
 ```
+subreads=Ecoli_8plex_demo.barcoded.subreads.bam
+basename=Ecoli_8plex
+
 ccs --numThreads=${thr} \
 	--force \
 	--Polish \
@@ -56,12 +59,12 @@ ccs --numThreads=${thr} \
 	--maxDropFraction=0.8 \
 	--minPredictedAccuracy=0.8 \
 	--minSnr=3.75 \
-	--reportFile=Ecoli_8plex.ccs.report \
-	Ecoli_8plex_demo.barcoded.subreads.bam \
-	Ecoli_8plex_ccs.bam
+	--reportFile=${basename}.ccs.report \
+	${subreads} \
+	${basename}_ccs.bam
 
 # Convert CCS reads to fasta
-samtools fasta Ecoli_8plex_ccs.bam > ccs_polished_reads.fasta
+samtools fasta ${basename}_ccs.bam > ccs_polished_reads.fasta
 ```
 
 ### Run **circlator** using **SPAdes** as mapper
@@ -71,7 +74,10 @@ samtools fasta Ecoli_8plex_ccs.bam > ccs_polished_reads.fasta
 Information about this step can be read at https://github.com/sanger-pathogens/circlator/wiki/Task:-all
 
 ```
-circlator all raw_assembly.fasta ccs_polished_reads.fasta circlator_results
+circlator all \
+    raw_assembly.fasta \
+    ccs_polished_reads.fasta \
+    circlator_results
 
 # link the final circlator assembly to local folder
 ln -s circlator_results/ circlator_asm.fasta
@@ -80,7 +86,10 @@ ln -s circlator_results/ circlator_asm.fasta
 ### Alt | run **circlator** using **canu** as mapper
 
 ```
-circlator all --assembler canu polished_assembly.fasta ccs_polished_reads.fasta canu_circlator_results
+circlator all --assembler canu \
+    polished_assembly.fasta \
+    ccs_polished_reads.fasta \
+    canu_circlator_results
 
 # link the final circlator assembly to local folder
 ln -s canu_circlator_results/ circlator_asm.fasta

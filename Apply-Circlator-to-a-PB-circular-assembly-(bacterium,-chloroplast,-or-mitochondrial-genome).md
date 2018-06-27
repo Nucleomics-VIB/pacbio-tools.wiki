@@ -27,13 +27,15 @@ Assemble using canu and default parameters and fasta formatted subreads
 samtools fasta ${subreads} > subreads.fasta
 
 canu -p canu_asm \
-    -d ecoli \
+    -d canu_ecoli \
     genomeSize=5m \
     minReadLength=1000 \
     -pacbio-raw subreads.fasta
+
+ln -s canu_ecoli/cscaffolds.fasta raw_assembly.fasta
 ```
 
-After completion, copy the resulting fasta assembly file to the local folder or link it as **raw_assembly.fasta**
+After completion, copy/link the resulting fasta assembly file to the local folder or link it as **raw_assembly.fasta**
 
 ### Polish reads using CCS
 

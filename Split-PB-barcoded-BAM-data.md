@@ -33,3 +33,28 @@ done && rm header.sam
 ```
 
 The results are 'N' sorted and indexed PB-BAM files containing each the extracted subreads for one barcode pair.
+
+### Import barcode subsets into SMRT Link
+
+Provided you have access to a SMRT Link instance, the following command allows importing each separate dataset  from the terminal
+
+#### Configuration
+
+```
+SMRT_HOST=<your host name>
+port=<the port used by your SMRTLink instance, default to 9091>
+```
+
+#### Prepare and upload
+
+```
+for b in split_bc.*.bam; do
+
+# create xml 
+dataset create --type SubreadSet --name ${b%.bam} ${b%.bam}.xml ${b}
+
+# upload to SMRTLink
+pbservice import-dataset --host $SMRT_HOST --port ${port} ${b%.bam}.xml
+
+done
+```

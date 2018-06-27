@@ -35,7 +35,7 @@ canu -p canu_asm \
 
 After completion, copy the resulting fasta assembly file to the local folder or link it as **raw_assembly.fasta**
 
-### polish reads using CCS
+### Polish reads using CCS
 
 Information about CCS can be found at https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki/Running-CCS
 CCS reads are internal consensus sequences derived from each ZMVW and have the highest accuracy possible for PB data. They are used for polishing the final assembly.
@@ -56,7 +56,7 @@ ccs --numThreads=${thr} \
 	Ecoli_8plex_demo.barcoded.subreads.bam \
 	Ecoli_8plex_ccs.bam
 
-# convert CCS reads to fasta
+# Convert CCS reads to fasta
 samtools fasta Ecoli_8plex_ccs.bam > ccs_polished_reads.fasta
 ```
 
@@ -81,7 +81,7 @@ circlator all --assembler canu polished_assembly.fasta ccs_polished_reads.fasta 
 cp circlator_results/ circlator_asm.fasta
 ````
 
-### polish final assembly with Arrow (or Pilon, not described here)
+### Polish final assembly with Arrow and ccs-polished reads
 
 Information comes from https://flowersoftheocean.wordpress.com/2018/04/16/polishing-pacbio-assemblies-with-arrow-and-pilon/
 
@@ -97,6 +97,8 @@ minimap2 -x map-pb \
 ```
 
 2. polish with arrow
+
+[Pilon](http://www.broadinstitute.org/software/pilon/), could also be used here (not done)
 
 ```
 arrow mapped-Ecoli_8plex_ccs.bam \

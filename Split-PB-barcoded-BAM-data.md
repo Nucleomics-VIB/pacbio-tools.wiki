@@ -12,13 +12,13 @@ samtools view ${bc_subreads} | \
         }'
 ```
 
-### extract the original header
+### Extract the original header
 
 ```
 samtools view -H ${bc_subreads} > header.sam
 ```
 
-### convert to BAM
+### Convert SAM to BAM
 
 Add header to each subset, sort, save as bam, index, and delete the extracted SAM data
 

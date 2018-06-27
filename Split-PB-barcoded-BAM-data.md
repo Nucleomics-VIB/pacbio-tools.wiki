@@ -76,6 +76,7 @@ Similarly, the extracted subsets can be added to SMRT Link as independent datase
 ```
 SMRT_HOST=<your host name>
 SMRT_PORT=<the port used by your SMRTLink instance, default to 9091>
+basename=<the sample prefix you want to see in SMRT Link>
 ```
 
 #### Prepare and upload
@@ -87,7 +88,7 @@ for b in split_bc.*.bam; do
 pbindex ${b}
 
 # create xml 
-dataset create --type SubreadSet --name ${b%.bam} ${b%.bam}_subreadset.xml ${b}
+dataset create --type SubreadSet --name ${basename}_${b%.bam} ${b%.bam}_subreadset.xml ${b}
 
 # upload to SMRTLink
 pbservice import-dataset --host $SMRT_HOST --port $SMRT_PORT ${b%.bam}_subreadset.xml

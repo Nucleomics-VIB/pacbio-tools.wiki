@@ -1,4 +1,4 @@
-subrad data that has already be barcoded can be split in several subsets using the information stored in teh 12th field of the BAM data. A simple awk command does the job (and may need editing when the SAM format would change and the 12th position move elsewhere).
+Subread data that has already been barcoded can be split in several BAM subsets using the information stored in the 12th field of the BAM data. A simple awk command does the job here (and may need editing when the SAM format would change and the 12th position move elsewhere). The output is further sorted and indexed and ready for other analyses.
 
 NB: The code below expects symetrical barcodes and only considers the first barcode id.
 

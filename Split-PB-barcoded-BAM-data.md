@@ -53,7 +53,7 @@ Provided you have access to a SMRT Link instance, the following command allows i
 
 ```
 SMRT_HOST=<your host name>
-port=<the port used by your SMRTLink instance, default to 9091>
+SMRT_PORT=<the port used by your SMRTLink instance, default to 9091>
 bc_subreads=my.barcoded.subreads.bam
 ```
 
@@ -64,7 +64,7 @@ bc_subreads=my.barcoded.subreads.bam
 dataset create --type SubreadSet --name ${bc_subreads%.bam} ${bc_subreads%.bam}.xml ${bc_subreads}
 
 # upload to SMRTLink
-pbservice import-dataset --host $SMRT_HOST --port ${port} ${bc_subreads%.bam}.xml
+pbservice import-dataset --host $SMRT_HOST --port ${SMRT_PORT} ${bc_subreads%.bam}.xml
 ```
 
 ### Import barcode subsets into SMRT Link
@@ -75,7 +75,7 @@ Similarly, the extracted subsets can be added to SMRT Link as independent datase
 
 ```
 SMRT_HOST=<your host name>
-port=<the port used by your SMRTLink instance, default to 9091>
+SMRT_PORT=<the port used by your SMRTLink instance, default to 9091>
 ```
 
 #### Prepare and upload
@@ -87,7 +87,7 @@ for b in split_bc.*.bam; do
 dataset create --type SubreadSet --name ${b%.bam} ${b%.bam}.xml ${b}
 
 # upload to SMRTLink
-pbservice import-dataset --host $SMRT_HOST --port ${port} ${b%.bam}.xml
+pbservice import-dataset --host $SMRT_HOST --port ${SMRT_PORT} ${b%.bam}.xml
 
 done
 ```

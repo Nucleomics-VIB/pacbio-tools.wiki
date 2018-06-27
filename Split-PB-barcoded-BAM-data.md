@@ -1,6 +1,6 @@
 Subread data that has already been barcoded can be split in several BAM subsets using the information stored in the 12th field of the BAM data. A simple awk command does the job here (and may need editing when the SAM format would change and the 12th position move elsewhere). The output is further sorted and indexed and ready for other analyses.
 
-## Extract each barcode pair data to a separate SAM file (header-less)
+### Extract each barcode pair data to a separate SAM file (header-less)
 
 ```
 bc_subreads=my.barcoded.subreads.bam
@@ -11,13 +11,13 @@ samtools view ${bc_subreads} | \
         }'
 ```
 
-## extract the original header
+### extract the original header
 
 ```
 samtools view -H ${bc_subreads} > header.sam
 ```
 
-## add header to each subset, sort, save as bam, index, and delete the split SAM data
+### add header to each subset, sort, save as bam, index, and delete the split SAM data
 
 ```
 for s in split_bc.*.sam; do

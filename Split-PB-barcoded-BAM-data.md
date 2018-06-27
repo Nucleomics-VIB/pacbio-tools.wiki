@@ -34,9 +34,42 @@ done && rm header.sam
 
 The results are 'N' sorted and indexed PB-BAM files containing each the extracted subreads for one barcode pair.
 
+
+### Split a barcoded subread dataset into separate subsets
+
+Provided the BAM was barcoded and that a companion subreadset.xml is present next to it, one can run the following PB command.
+
+```
+dataset split --barcodes Ecoli_8plex_subreadset.xml
+```
+
+The result will be 'N' xml files, one for each barcode pair.
+
+### Import barcode data into SMRT Link
+
+Provided you have access to a SMRT Link instance, the following command allows importing the merged and barcoded dataset from the terminal
+
+#### Configuration
+
+```
+SMRT_HOST=<your host name>
+port=<the port used by your SMRTLink instance, default to 9091>
+bc_subreads=my.barcoded.subreads.bam
+```
+
+#### Prepare and upload
+
+```
+# create xml 
+dataset create --type SubreadSet --name ${bc_subreads%.bam} ${bc_subreads%.bam}.xml ${bc_subreads}
+
+# upload to SMRTLink
+pbservice import-dataset --host $SMRT_HOST --port ${port} ${bc_subreads%.bam}.xml
+```
+
 ### Import barcode subsets into SMRT Link
 
-Provided you have access to a SMRT Link instance, the following command allows importing each separate dataset  from the terminal
+Similarly, the extracted subsets can be added to SMRT Link as independent datasets from the terminal
 
 #### Configuration
 

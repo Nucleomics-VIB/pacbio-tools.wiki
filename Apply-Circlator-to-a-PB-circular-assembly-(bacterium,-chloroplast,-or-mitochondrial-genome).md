@@ -1,0 +1,109 @@
+**Circlator** is available from https://github.com/sanger-pathogens/circlator/wiki/
+
+### Configuration
+
+```
+# threads for parallel tasks
+thr=84
+
+# input BAM data
+subreads=Ecoli_8plex_demo.barcoded.subreads.bam
+```
+
+### Assemble from subreads using SMRT-Link HGAP4
+
+After completion, copy the resulting fasta assembly file to the local folder or link it as **raw_assembly.fasta**
+
+### Alt | assemble with canu
+
+**Canu** and DOC can be obtained from http://canu.readthedocs.io/en/latest/quick-start.html
+
+Assemble using canu and default parameters
+
+```
+canu -p canu_asm \
+    -d ecoli \
+    genomeSize=5m \
+    minReadLength=1000 \
+    -pacbio-raw subreads.fasta
+```
+
+After completion, copy the resulting fasta assembly file to the local folder or link it as **raw_assembly.fasta**
+
+### Convert subreadbam to fastq using bamtools
+
+The raw subreads will be used to map to the obtained assembly and guide the polishing step.
+
+```
+samtools fasta ${subreads} > subreads.fasta
+```
+
+### polish reads using CCS
+
+Information about CCS can be found at https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki/Running-CCS
+CCS reads are internal consensus sequences derived from each ZMVW and have the highest accuracy possible for PB data. They are used for polishing the final assembly.
+
+```
+ccs --numThreads=${thr} \
+	--force \
+	--Polish \
+	--minLength=50 \
+	--maxLength=30000 \
+	--minPasses=1 \
+	--minPredictedAccuracy=0.8 \
+	--minZScore=-999 \
+	--maxDropFraction=0.8 \
+	--minPredictedAccuracy=0.8 \
+	--minSnr=3.75 \
+	--reportFile=Ecoli_8plex.ccs.report \
+	Ecoli_8plex_demo.barcoded.subreads.bam \
+	Ecoli_8plex_ccs.bam
+
+# convert CCS reads to fasta
+samtools fasta Ecoli_8plex_ccs.bam > ccs_polished_reads.fasta
+```
+
+### Run **circlator** using **SPAdes** as mapper
+
+Information about this step can be read at https://github.com/sanger-pathogens/circlator/wiki/Task:-all
+
+```
+circlator all raw_assembly.fasta ccs_polished_reads.fasta circlator_results
+
+# copy results to local folder
+cp circlator_results/ circlator_asm.fasta
+```
+### Alt | run **circlator** using **canu** as mapper
+
+```
+circlator all --assembler canu polished_assembly.fasta ccs_polished_reads.fasta canu_circlator_results
+
+# copy results to local folder
+cp circlator_results/ circlator_asm.fasta
+````
+
+### polish final assembly with Arrow (or Pilon, not described here)
+
+Information comes from https://flowersoftheocean.wordpress.com/2018/04/16/polishing-pacbio-assemblies-with-arrow-and-pilon/
+
+1. map ccs-polished reads to the circlator assembly with blasr / bwa-mem / minimap3
+
+```
+minimap2 -x map-pb \
+    -a \
+    -t ${thr} \
+    circlator_asm.fasta \
+    ccs_polished_reads.fasta |
+    samtools -Sb -h - > mapped-Ecoli_8plex_ccs.bam
+```
+
+2. polish with arrow
+
+```
+arrow mapped-Ecoli_8plex_ccs.bam \
+	-j ${thr} \
+	--referenceFilename circlator_asm.fasta \
+	-o arrow_polished_circlator_asm.fasta \
+	-o arrow_polished_circlator_asm.gff \
+	-o arrow_polished_circlator_asm.fastq
+```

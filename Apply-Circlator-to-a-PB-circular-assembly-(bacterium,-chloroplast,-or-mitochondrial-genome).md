@@ -42,7 +42,7 @@ After completion, copy/link the resulting fasta assembly file to the local folde
 Information about CCS can be found at https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki/Running-CCS
 CCS reads are internal consensus sequences derived from each ZMVW and have the highest accuracy possible for PB data. They are used for polishing the final assembly.
 
-If the CCS analysis was done under SMRT-LInk, one fasta per barcode pair will be produced (+ one for no-barcodes). These files can be merged into one fasta file and used for correction below.
+When the CCS analysis is done under SMRT-Link, one fasta per barcode pair will be produced (+ one for 'unbarcoded' reads). These files can be merged into one fasta file and used for correction below or kept separate in case samples are of different origin.
 
 ```
 subreads=Ecoli_8plex_demo.barcoded.subreads.bam

@@ -18,7 +18,9 @@ samtools view ${bc_subreads} | \
 samtools view -H ${bc_subreads} > header.sam
 ```
 
-### add header to each subset, sort, save as bam, index, and delete the split SAM data
+### convert to BAM
+
+Add header to each subset, sort, save as bam, index, and delete the extracted SAM data
 
 ```
 for s in split_bc.*.sam; do

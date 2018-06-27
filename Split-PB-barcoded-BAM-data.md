@@ -83,6 +83,9 @@ SMRT_PORT=<the port used by your SMRTLink instance, default to 9091>
 ```
 for b in split_bc.*.bam; do
 
+# index bam
+pbindex ${b}
+
 # create xml 
 dataset create --type SubreadSet --name ${b%.bam} ${b%.bam}.xml ${b}
 

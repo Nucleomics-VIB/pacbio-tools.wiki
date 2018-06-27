@@ -88,6 +88,7 @@ ln -s circlator_results/ circlator_asm.fasta
 
 ```
 circlator all --assembler canu \
+    --threads ${thr} \
     polished_assembly.fasta \
     ccs_polished_reads.fasta \
     canu_circlator_results

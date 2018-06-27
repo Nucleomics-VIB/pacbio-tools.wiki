@@ -34,7 +34,7 @@ done && rm header.sam
 
 The results are 'N' sorted and indexed PB-BAM files containing each the extracted subreads for one barcode pair.
 
-### Split a barcoded subread dataset into separate subsets
+### Alt | Split a barcoded subread dataset into separate subsets using the PB **dataset** command
 
 Provided the BAM was barcoded and that a companion subreadset.xml is present next to it, one can run the following PB command.
 

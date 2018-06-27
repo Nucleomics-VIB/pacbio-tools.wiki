@@ -26,7 +26,8 @@ echo "# processing ${s}"
 cat header.sam ${s} | samtools view -Sb - \
     | samtools sort -n - > ${s%.sam}.bam && \
     samtools index ${s%.sam}.bam && \
-rm plit_bc.*.sam
+    rm ${s}
 done
 ```
+
 The results are N sorted and indexed bam files with in each the extracted reads for one barcode pair.

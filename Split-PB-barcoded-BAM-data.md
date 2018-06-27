@@ -7,7 +7,8 @@ bc_subreads=my.barcoded.subreads.bam
 samtools view ${bc_subreads} | \
     awk 'BEGIN{FS="\t"; OFS="\t"}
         {
-            if ($12 ~ /^bc:/) {split($12, bc,","); print $0 > "split_bc."bc[2]"_"bc[3]".sam"}
+            if ($12 ~ /^bc:/) {split($12, bc,","); 
+                print $0 > "split_bc."bc[2]"_"bc[3]".sam"}
         }'
 ```
 

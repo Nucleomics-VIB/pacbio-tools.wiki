@@ -37,10 +37,12 @@ ln -s canu_ecoli/cscaffolds.fasta raw_assembly.fasta
 
 After completion, copy/link the resulting fasta assembly file to the local folder or link it as **raw_assembly.fasta**
 
-### Polish reads using CCS
+### Create CCS reads to be used for polishing
 
 Information about CCS can be found at https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki/Running-CCS
 CCS reads are internal consensus sequences derived from each ZMVW and have the highest accuracy possible for PB data. They are used for polishing the final assembly.
+
+If the CCS analysis was done under SMRT-LInk, one fasta per barcode pair will be produced (+ one for no-barcodes). These files can be merged into one fasta file and used for correction below.
 
 ```
 ccs --numThreads=${thr} \
@@ -71,8 +73,8 @@ Information about this step can be read at https://github.com/sanger-pathogens/c
 ```
 circlator all raw_assembly.fasta ccs_polished_reads.fasta circlator_results
 
-# copy results to local folder
-cp circlator_results/ circlator_asm.fasta
+# link the final circlator assembly to local folder
+ln -s circlator_results/ circlator_asm.fasta
 ```
 ### Alt | run **circlator** using **canu** as mapper
 

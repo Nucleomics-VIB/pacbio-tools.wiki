@@ -29,7 +29,7 @@ cat header.sam ${s} | samtools view -Sb - \
     | samtools sort -n - > ${s%.sam}.bam && \
     samtools index ${s%.sam}.bam && \
     rm ${s}
-done
+done && rm header.sam
 ```
 
 The results are 'N' sorted and indexed PB-BAM files containing each the extracted subreads for one barcode pair.

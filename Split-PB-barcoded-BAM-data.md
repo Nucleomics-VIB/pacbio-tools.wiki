@@ -22,6 +22,7 @@ samtools view -H ${bc_subreads} > header.sam
 
 ```
 for s in split_bc.*.sam; do
+echo "# processing ${s}"
 cat header.sam ${s} | samtools view -Sb - \
     | samtools sort -n - > ${s%.sam}.bam && \
     samtools index ${s%.sam}.bam && \

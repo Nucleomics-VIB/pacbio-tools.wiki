@@ -1,5 +1,7 @@
 Subread data that has already been barcoded can be split in several BAM subsets using the information stored in the 12th field of the BAM data. A simple awk command does the job here (and may need editing when the SAM format would change and the 12th position move elsewhere). The output is further sorted and indexed and ready for other analyses.
 
+{:toc max_level=3 }
+
 ### Extract each barcode pair data to a separate SAM file (header-less)
 
 ```

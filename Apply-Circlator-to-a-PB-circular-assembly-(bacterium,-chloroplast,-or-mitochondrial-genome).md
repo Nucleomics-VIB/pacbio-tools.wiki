@@ -2,8 +2,6 @@ Generally, assembly of circular genomes or chromosomes leads to a partial duplic
 
 REM: This page is derived from https://github.com/sanger-pathogens/circlator/wiki/Brief-instructions with addition of detailed commands.
 
-**Circlator** is available from https://github.com/sanger-pathogens/circlator/wiki/
-
 ### Configuration
 
 ```
@@ -68,6 +66,8 @@ samtools fasta Ecoli_8plex_ccs.bam > ccs_polished_reads.fasta
 ```
 
 ### Run **circlator** using **SPAdes** as mapper
+
+**Circlator** documentation is available from https://github.com/sanger-pathogens/circlator/wiki/
 
 Information about this step can be read at https://github.com/sanger-pathogens/circlator/wiki/Task:-all
 

@@ -1,3 +1,7 @@
+Generally, assembly of circular genomes or chromosomes leads to a partial duplication of the genome sequence. This need clipping and circularisation for which tools and method are available and exemplified below. 
+
+REM: This page is derived from https://github.com/sanger-pathogens/circlator/wiki/Brief-instructions with addition of detailed commands.
+
 **Circlator** is available from https://github.com/sanger-pathogens/circlator/wiki/
 
 ### Configuration

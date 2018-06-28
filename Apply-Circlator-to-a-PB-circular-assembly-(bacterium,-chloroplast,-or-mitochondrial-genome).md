@@ -149,8 +149,9 @@ arrow -j ${thr} \
 
 [Pilon](http://www.broadinstitute.org/software/pilon/), could also be used here (not done)
 
+#### Map CCS-reads to the circlator assembly minimap3
+
 ```
-#### align CCS reads
 minimap2 -x map-pb \
     -a \
     -t ${thr} \
@@ -161,6 +162,8 @@ minimap2 -x map-pb \
 ```
 
 #### Pilon polishing
+
+From: http://sepsis-omics.github.io/tutorials/modules/cmdline_assembly/
 
 ```
 pilon --genome circlator.fixstart.fasta \

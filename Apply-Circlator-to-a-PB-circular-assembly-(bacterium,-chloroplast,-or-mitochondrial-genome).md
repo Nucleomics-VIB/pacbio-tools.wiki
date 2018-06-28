@@ -110,9 +110,9 @@ ln -s circlator_results/06.fixstart.fasta circlator.fixstart.fasta
 
 Information comes from https://flowersoftheocean.wordpress.com/2018/04/16/polishing-pacbio-assemblies-with-arrow-and-pilon/
 
-#### Map subreads to the circlator assembly with blasr / bwa-mem / minimap3
+#### Map subreads to the circlator assembly with minimap3
 
-We use here **minimap2** which is faster and considered good by the community. 
+We use here **minimap2** which is faster than (blasr|bwa-mem) and considered good by the community. 
 NB: The SAM generic output is piped to create directly a sorted BAM results (this may be heavy when your genome is large!).
 
 ```

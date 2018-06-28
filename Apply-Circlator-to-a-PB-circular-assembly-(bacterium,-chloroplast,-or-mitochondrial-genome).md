@@ -122,15 +122,19 @@ minimap2 -x map-pb \
     -t ${thr} \
     circlator.fixstart.fasta \
     subreads.fasta |
-    samtools view -u - |
-    samtools sort -o mapped-Ecoli_8plex_subreads.bam
+    samtools view -Sb - >
+    mapped-Ecoli_8plex_subreads.bam
 
 # pbbamify results
 pbbamify --input=mapped-Ecoli_8plex_subreads.bam \
     --output=mapped-Ecoli_8plex_subreads.pb.bam \
     circlator.fixstart.fasta \
-    Ecoli_8plex_demo.barcoded.subreads.bam &&
-    pbindex mapped-Ecoli_8plex_subreads.pb.bam
+    Ecoli_8plex_demo.barcoded.subreads.bam 
+
+# sort and index
+samtools sort mapped-Ecoli_8plex_subreads.pb.bam \
+    -o mapped-Ecoli_8plex_subreads.pbs.bam &&
+    pbindex mapped-Ecoli_8plex_subreads.pbs.bam
 ```
 
 #### Polish the circlator assembly with arrow and subreads
@@ -144,7 +148,7 @@ arrow -j ${thr} \
 	-o arrow_polished_circlator_asm.fastq \
 	-o arrow_polished_circlator_asm.gff \
 	-o arrow_polished_circlator_asm.vcf \
-	pb_mapped-Ecoli_8plex_subreads.pb.bam
+	mapped-Ecoli_8plex_subreads.pb.bam
 ```
 
 ### Alt | Polish final assembly with Pilon and CCS-polished-reads

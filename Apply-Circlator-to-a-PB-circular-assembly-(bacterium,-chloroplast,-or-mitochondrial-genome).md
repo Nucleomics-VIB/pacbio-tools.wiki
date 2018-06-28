@@ -145,7 +145,7 @@ arrow -j ${thr} \
 	pb_mapped-Ecoli_8plex_subreads.pb.bam
 ```
 
-### Polish final assembly with Pilon and CCS-polished-reads
+### Alt | Polish final assembly with Pilon and CCS-polished-reads
 
 [Pilon](http://www.broadinstitute.org/software/pilon/), could also be used here (not done)
 
@@ -160,4 +160,15 @@ minimap2 -x map-pb \
     samtools sort -o mapped-Ecoli_8plex_ccs.bam
 ```
 
-#### Pilon TBD
+#### Pilon polishing
+
+```
+pilon --genome circlator.fixstart.fasta \
+    --frags mapped-Ecoli_8plex_ccs.bam \
+    --output pilon_CCS-polished_circlator.fixstart \
+    --fix all \
+    --mindepth 0.5 \
+    --changes \
+    --verbose \
+    --threads ${thr}
+```

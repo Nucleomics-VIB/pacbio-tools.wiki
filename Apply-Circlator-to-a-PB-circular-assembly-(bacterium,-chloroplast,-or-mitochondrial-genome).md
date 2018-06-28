@@ -148,7 +148,7 @@ arrow -j ${thr} \
 	-o arrow_polished_circlator_asm.fastq \
 	-o arrow_polished_circlator_asm.gff \
 	-o arrow_polished_circlator_asm.vcf \
-	mapped-Ecoli_8plex_subreads.pb.bam
+	mapped-Ecoli_8plex_subreads.pbs.bam
 ```
 
 ### Alt | Polish final assembly with Pilon and CCS-polished-reads

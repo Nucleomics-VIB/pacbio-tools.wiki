@@ -82,7 +82,7 @@ circlator all \
     circlator_results
 
 # link the final circlator assembly to local folder
-ln -s circlator_results/ circlator_asm.fasta
+ln -s circlator_results/06.fixstart.fasta circlator.fixstart.fasta
 ```
 
 ### Alt | run **circlator** using **canu** as mapper
@@ -95,7 +95,7 @@ circlator all --assembler canu \
     canu_circlator_results
 
 # link the final circlator assembly to local folder
-ln -s canu_circlator_results/ circlator_asm.fasta
+ln -s circlator_results/06.fixstart.fasta circlator.fixstart.fasta
 ````
 
 ### Polish final assembly with Arrow and ccs-polished reads
@@ -110,7 +110,7 @@ We use here **minimap2** which is faster and considered good by the community.
 minimap2 -x map-pb \
     -a \
     -t ${thr} \
-    circlator_asm.fasta \
+    circlator.fixstart.fasta \
     ccs_polished_reads.fasta |
     samtools -Sb -h - > mapped-Ecoli_8plex_ccs.bam
 ```

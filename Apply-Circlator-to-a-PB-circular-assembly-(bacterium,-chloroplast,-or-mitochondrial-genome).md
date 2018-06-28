@@ -185,7 +185,7 @@ java -Xmx64G -jar $BIOTOOLS/pilon/pilon.jar \
     --threads ${thr}
 ```
 
-### Compare assemblies with quast
+### Compare assemblies with the **[QUality ASsessment Tool](http://quast.sourceforge.net/)**
 
 #### Get reference from NCBI
 
@@ -200,7 +200,7 @@ ln -s GCF_000005845.2_ASM584v2_genomic.gff EcoliK-12_MG1655.gff
 cd ../
 ```
 
-#### Run the QUality ASsessment Tool (**[quast](http://bioinf.spbau.ru/quast)**) on all assemblies
+#### Run Quast
 
 ```
 ref=reference/EcoliK-12_MG1655.fa

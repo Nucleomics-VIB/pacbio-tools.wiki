@@ -104,7 +104,8 @@ Information comes from https://flowersoftheocean.wordpress.com/2018/04/16/polish
 
 #### Map ccs-polished reads to the circlator assembly with blasr / bwa-mem / minimap3
 
-We use here **minimap2** which is faster and considered good by the community.
+We use here **minimap2** which is faster and considered good by the community. 
+NB: The SAM generic output is piped to create directly a sorted BAM results (this may be heavy when your genome is large!).
 
 ```
 minimap2 -x map-pb \
@@ -112,7 +113,8 @@ minimap2 -x map-pb \
     -t ${thr} \
     circlator.fixstart.fasta \
     ccs_polished_reads.fasta |
-    samtools -Sb -h - > mapped-Ecoli_8plex_ccs.bam
+    samtools view -u - |
+    samtools sort -o mapped-Ecoli_8plex_ccs.bam
 ```
 
 #### Polish with arrow

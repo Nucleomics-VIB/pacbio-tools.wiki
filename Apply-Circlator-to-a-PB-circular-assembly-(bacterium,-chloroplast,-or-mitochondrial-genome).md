@@ -220,10 +220,10 @@ quast.py -o quast_compare \
     ${circlator_arrow} \
     ${circlator_pilon}
 
-*  EcoliK-12_MG1655.fa, length = 4641652, num fragments = 1, GC % = 50.79
-*  hgap4, N50 = 4635027, L50 = 1, Total length = 4635027, GC % = 50.80, # N's per 100 kbp =  0.00
-*  canu, N50 = 4648216, L50 = 1, Total length = 4648216, GC % = 50.79, # N's per 100 kbp =  0.00
-*  circlator, N50 = 4642466, L50 = 1, Total length = 4642466, GC % = 50.79, # N's per 100 kbp =  0.00
-*  arrow_circl, N50 = 4642498, L50 = 1, Total length = 4642498, GC % = 50.79, # N's per 100 kbp =  0.00
-*  pilon_circl, N50 = 4642477, L50 = 1, Total length = 4642477, GC % = 50.79, # N's per 100 kbp =  0.00
+# EcoliK-12_MG1655.fa, length = 4641652, num fragments = 1, GC % = 50.79
+# hgap4, N50 = 4635027, L50 = 1, Total length = 4635027, GC % = 50.80, # N's per 100 kbp =  0.00
+# canu, N50 = 4648216, L50 = 1, Total length = 4648216, GC % = 50.79, # N's per 100 kbp =  0.00
+# circlator, N50 = 4642466, L50 = 1, Total length = 4642466, GC % = 50.79, # N's per 100 kbp =  0.00
+# arrow_circl, N50 = 4642498, L50 = 1, Total length = 4642498, GC % = 50.79, # N's per 100 kbp =  0.00
+# pilon_circl, N50 = 4642477, L50 = 1, Total length = 4642477, GC % = 50.79, # N's per 100 kbp =  0.00
 ```

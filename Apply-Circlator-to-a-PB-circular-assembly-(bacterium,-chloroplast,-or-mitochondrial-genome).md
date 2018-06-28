@@ -129,6 +129,7 @@ pbbamify --input=mapped-Ecoli_8plex_subreads.bam \
     circlator.fixstart.fasta \
     Ecoli_8plex_demo.barcoded.subreads.bam &&
     pbindex mapped-Ecoli_8plex_subreads.pb.bam
+```
 
 #### Polish with arrow and subreads
 

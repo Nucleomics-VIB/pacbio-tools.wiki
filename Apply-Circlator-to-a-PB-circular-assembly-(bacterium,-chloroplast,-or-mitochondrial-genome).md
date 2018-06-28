@@ -173,12 +173,14 @@ minimap2 -x map-pb \
 From: http://sepsis-omics.github.io/tutorials/modules/cmdline_assembly/
 
 ```
-pilon --genome circlator.fixstart.fasta \
+java -Xmx64G -jar $BIOTOOLS/pilon/pilon.jar \
+    --genome circlator.fixstart.fasta \
     --frags mapped-Ecoli_8plex_ccs.bam \
+    --outdir pilon_CCS_polish \
     --output pilon_CCS-polished_circlator.fixstart \
     --fix all \
-    --mindepth 0.5 \
     --changes \
-    --verbose \
+    --vcf \ 
+    --tracks \
     --threads ${thr}
 ```

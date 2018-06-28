@@ -124,7 +124,7 @@ minimap2 -x map-pb \
 ```
 arrow mapped-Ecoli_8plex_ccs.bam \
 	-j ${thr} \
-	--referenceFilename circlator_asm.fasta \
+	--referenceFilename circlator.fixstart.fasta \
 	-o arrow_polished_circlator_asm.fasta \
 	-o arrow_polished_circlator_asm.gff \
 	-o arrow_polished_circlator_asm.fastq

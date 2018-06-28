@@ -131,10 +131,11 @@ pbbamify --input=mapped-Ecoli_8plex_subreads.bam \
     circlator.fixstart.fasta \
     Ecoli_8plex_demo.barcoded.subreads.bam 
 
-# sort and index
+# sort & index + cleanup large files
 samtools sort mapped-Ecoli_8plex_subreads.pb.bam \
     -o mapped-Ecoli_8plex_subreads.pbs.bam &&
-    pbindex mapped-Ecoli_8plex_subreads.pbs.bam
+    pbindex mapped-Ecoli_8plex_subreads.pbs.bam &&
+    rm mapped-Ecoli_8plex_subreads?(.pb).bam*
 ```
 
 #### Polish the circlator assembly with arrow and subreads

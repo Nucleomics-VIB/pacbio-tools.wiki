@@ -184,3 +184,46 @@ java -Xmx64G -jar $BIOTOOLS/pilon/pilon.jar \
     --tracks \
     --threads ${thr}
 ```
+
+### Compare assemblies with quast
+
+#### Get reference from NCBI
+
+```
+mkdir -p reference && cd reference
+wget ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.gff.gz
+wget ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz
+gunzip GCF_000005845.2_ASM584v2_genomic.fna.gz
+gunzip GCF_000005845.2_ASM584v2_genomic.gff.gz
+ln -s GCF_000005845.2_ASM584v2_genomic.fna EcoliK-12_MG1655.fa
+ln -s GCF_000005845.2_ASM584v2_genomic.gff EcoliK-12_MG1655.gff
+cd ../
+```
+
+#### Run quast on all assemblies
+ref=reference/EcoliK-12_MG1655.fa
+gff=reference/EcoliK-12_MG1655.gff
+hgap4=hgap4_merged_assembly.fasta
+canu=raw_assembly.fasta
+circlator=circlator.fixstart.fasta
+circlator_arrow=arrow_polished_circlator_asm.fasta
+circlator_pilon=pilon_polished_circlator_asm.fasta 
+
+quast.py -o quast_compare \
+    -R ${ref} \
+    -G ${gff} \
+    -t ${thr} \
+    -l "hgap4,canu,circlator,arrow_circl,pilon_circl" \
+    ${hgap4} \
+    ${canu} \
+    ${circlator} \
+    ${circlator_arrow} \
+    ${circlator_pilon}
+
+*  EcoliK-12_MG1655.fa, length = 4641652, num fragments = 1, GC % = 50.79
+*  hgap4, N50 = 4635027, L50 = 1, Total length = 4635027, GC % = 50.80, # N's per 100 kbp =  0.00
+*  canu, N50 = 4648216, L50 = 1, Total length = 4648216, GC % = 50.79, # N's per 100 kbp =  0.00
+*  circlator, N50 = 4642466, L50 = 1, Total length = 4642466, GC % = 50.79, # N's per 100 kbp =  0.00
+*  arrow_circl, N50 = 4642498, L50 = 1, Total length = 4642498, GC % = 50.79, # N's per 100 kbp =  0.00
+*  pilon_circl, N50 = 4642477, L50 = 1, Total length = 4642477, GC % = 50.79, # N's per 100 kbp =  0.00
+```

@@ -180,7 +180,7 @@ java -Xmx64G -jar $BIOTOOLS/pilon/pilon.jar \
     --output pilon_CCS-polished_circlator.fixstart \
     --fix all \
     --changes \
-    --vcf \ 
+    --vcf \
     --tracks \
     --threads ${thr}
 ```

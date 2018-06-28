@@ -74,7 +74,13 @@ samtools fasta ${basename}_ccs.bam > ccs_polished_reads.fasta
 Information about this step can be read at https://github.com/sanger-pathogens/circlator/wiki/Task:-all
 
 ```
+# reduce thr# to avoid RAM overflow
 circ_thr=48
+
+# specify the full path to SPAdes version 3.7.1
+# from: https://sanger-pathogens.github.io/circlator/
+export CIRCLATOR_SPADES=$BIOTOOLS/SPAdes371/bin/spades.py
+
 circlator all \
     --threads ${circ_thr} \
     raw_assembly.fasta \

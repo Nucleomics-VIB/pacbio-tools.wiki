@@ -124,13 +124,11 @@ minimap2 -x map-pb \
 **Arrow** uses the mapping information and CCS reads sequence to correct the assembly. Several output are produced which can be used by different downstream tools.
 
 ```
-# pacbio'ify the minimap BAM
-pbbamify circlator.fixstart.fasta mapped-Ecoli_8plex_ccs.bam \
-	> pb_mapped-Ecoli_8plex_ccs.bam
-
-# run arrow
-arrow --numWorkers ${thr} \
-	--referenceFilename circlator.fixstart.fasta \
-	-o arrow_polished_circlator_asm.fasta,arrow_polished_circlator_asm.gff,arrow_polished_circlator_asm.vcf \
+arrow -j ${thr} \
+	-r circlator.fixstart.fasta \
+	-o arrow_polished_circlator_asm.fasta \
+	-o arrow_polished_circlator_asm.fastq \
+	-o arrow_polished_circlator_asm.gff \
+	-o arrow_polished_circlator_asm.vcf \
 	pb_mapped-Ecoli_8plex_ccs.bam
 ```

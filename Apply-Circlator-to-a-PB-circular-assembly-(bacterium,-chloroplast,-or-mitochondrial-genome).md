@@ -200,7 +200,9 @@ ln -s GCF_000005845.2_ASM584v2_genomic.gff EcoliK-12_MG1655.gff
 cd ../
 ```
 
-#### Run quast on all assemblies
+#### Run the QUality ASsessment Tool (**[quast](http://bioinf.spbau.ru/quast)**) on all assemblies
+
+```
 ref=reference/EcoliK-12_MG1655.fa
 gff=reference/EcoliK-12_MG1655.gff
 hgap4=hgap4_merged_assembly.fasta

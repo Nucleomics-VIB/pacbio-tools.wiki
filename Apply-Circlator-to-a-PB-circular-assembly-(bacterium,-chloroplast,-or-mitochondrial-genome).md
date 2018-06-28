@@ -104,11 +104,11 @@ circlator all --assembler canu \
 ln -s circlator_results/06.fixstart.fasta circlator.fixstart.fasta
 ````
 
-### Polish final assembly with Arrow and ccs-polished reads
+### Polish final assembly with Arrow and subreads or ccs-polished reads
 
 Information comes from https://flowersoftheocean.wordpress.com/2018/04/16/polishing-pacbio-assemblies-with-arrow-and-pilon/
 
-#### Map ccs-polished reads to the circlator assembly with blasr / bwa-mem / minimap3
+#### Map subreads to the circlator assembly with blasr / bwa-mem / minimap3
 
 We use here **minimap2** which is faster and considered good by the community. 
 NB: The SAM generic output is piped to create directly a sorted BAM results (this may be heavy when your genome is large!).
@@ -130,7 +130,25 @@ pbbamify --input=mapped-Ecoli_8plex_subreads.bam \
     Ecoli_8plex_demo.barcoded.subreads.bam &&
     pbindex mapped-Ecoli_8plex_subreads.pb.bam
 
-# align CCS reads
+#### Polish with arrow and subreads
+
+**Arrow** uses the mapping information and CCS reads aligned sequence to correct the assembly. Several output are produced which can be used by different downstream tools.
+
+```
+arrow -j ${thr} \
+	-r circlator.fixstart.fasta \
+	-o arrow_polished_circlator_asm.fasta \
+	-o arrow_polished_circlator_asm.fastq \
+	-o arrow_polished_circlator_asm.gff \
+	-o arrow_polished_circlator_asm.vcf \
+	pb_mapped-Ecoli_8plex_subreads.pb.bam
+```
+
+#### Polish with arrow and CCS reads
+
+[Pilon](http://www.broadinstitute.org/software/pilon/), could also be used here (not done)
+
+#### align CCS reads
 minimap2 -x map-pb \
     -a \
     -t ${thr} \
@@ -140,18 +158,4 @@ minimap2 -x map-pb \
     samtools sort -o mapped-Ecoli_8plex_ccs.bam
 ```
 
-#### Polish with arrow
-
-[Pilon](http://www.broadinstitute.org/software/pilon/), could also be used here (not done)
-
-**Arrow** uses the mapping information and CCS reads sequence to correct the assembly. Several output are produced which can be used by different downstream tools.
-
-```
-arrow -j ${thr} \
-	-r circlator.fixstart.fasta \
-	-o arrow_polished_circlator_asm.fasta \
-	-o arrow_polished_circlator_asm.fastq \
-	-o arrow_polished_circlator_asm.gff \
-	-o arrow_polished_circlator_asm.vcf \
-	pb_mapped-Ecoli_8plex_ccs.bam
-```
+#### Pilon TBD

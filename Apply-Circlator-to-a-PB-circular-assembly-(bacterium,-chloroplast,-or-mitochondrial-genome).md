@@ -147,7 +147,7 @@ arrow -j ${thr} \
 
 ### Alt | Polish final assembly with Pilon and CCS-polished-reads
 
-[Pilon](http://www.broadinstitute.org/software/pilon/), could also be used here (not done)
+Unlike Arrow, [Pilon](http://www.broadinstitute.org/software/pilon/), can be used with CCS-read mappings.
 
 #### Map CCS-reads to the circlator assembly minimap3
 

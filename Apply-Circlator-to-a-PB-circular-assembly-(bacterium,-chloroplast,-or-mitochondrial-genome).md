@@ -106,11 +106,11 @@ circlator all --assembler canu \
 ln -s circlator_results/06.fixstart.fasta circlator.fixstart.fasta
 ````
 
-### Polish final assembly with Arrow and subreads
+### Polish the circlator assembly with Arrow and aligned subreads
 
 Information comes from https://flowersoftheocean.wordpress.com/2018/04/16/polishing-pacbio-assemblies-with-arrow-and-pilon/
 
-#### Map subreads to the circlator assembly with minimap3
+#### Align the PB subreads to the circlator assembly with minimap2
 
 We use here **minimap2** which is faster than (blasr|bwa-mem) and considered good by the community. 
 NB: The SAM generic output is piped to create directly a sorted BAM results (this may be heavy when your genome is large!).
@@ -151,11 +151,11 @@ arrow -j ${thr} \
 	mapped-Ecoli_8plex_subreads.pbs.bam
 ```
 
-### Alt | Polish final assembly with Pilon and CCS-polished-reads
+### Alt | Polish the circlator assembly with Pilon and aligned CCS-polished-reads
 
 Unlike Arrow, [Pilon](http://www.broadinstitute.org/software/pilon/), can be used with CCS-read mappings.
 
-#### Map CCS-reads to the circlator assembly minimap3
+#### Align the PB CCS-reads to the circlator assembly with minimap2
 
 ```
 minimap2 -x map-pb \

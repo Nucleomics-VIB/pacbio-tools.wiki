@@ -175,7 +175,7 @@ From: http://sepsis-omics.github.io/tutorials/modules/cmdline_assembly/
 ```
 java -Xmx64G -jar $BIOTOOLS/pilon/pilon.jar \
     --genome circlator.fixstart.fasta \
-    --frags mapped-Ecoli_8plex_ccs.bam \
+    --bam mapped-Ecoli_8plex_ccs.bam \
     --outdir pilon_CCS_polish \
     --output pilon_CCS-polished_circlator.fixstart \
     --fix all \

@@ -104,7 +104,7 @@ circlator all --assembler canu \
 ln -s circlator_results/06.fixstart.fasta circlator.fixstart.fasta
 ````
 
-### Polish final assembly with Arrow and subreads or ccs-polished reads
+### Polish final assembly with Arrow and subreads
 
 Information comes from https://flowersoftheocean.wordpress.com/2018/04/16/polishing-pacbio-assemblies-with-arrow-and-pilon/
 
@@ -131,9 +131,9 @@ pbbamify --input=mapped-Ecoli_8plex_subreads.bam \
     pbindex mapped-Ecoli_8plex_subreads.pb.bam
 ```
 
-#### Polish with arrow and subreads
+#### Polish the circlator assembly with arrow and subreads
 
-**Arrow** uses the mapping information and CCS reads aligned sequence to correct the assembly. Several output are produced which can be used by different downstream tools.
+**Arrow** uses the mapping information and subreads aligned sequence to correct the assembly. Several output are produced which can be used by different downstream tools.
 
 ```
 arrow -j ${thr} \
@@ -145,10 +145,11 @@ arrow -j ${thr} \
 	pb_mapped-Ecoli_8plex_subreads.pb.bam
 ```
 
-#### Polish with arrow and CCS reads
+### Polish final assembly with Pilon and CCS-polished-reads
 
 [Pilon](http://www.broadinstitute.org/software/pilon/), could also be used here (not done)
 
+```
 #### align CCS reads
 minimap2 -x map-pb \
     -a \

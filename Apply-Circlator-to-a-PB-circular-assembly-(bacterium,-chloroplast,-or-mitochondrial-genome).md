@@ -7,7 +7,6 @@ REM: This page is derived from https://github.com/PacificBiosciences/DevNet/wiki
 ```
 # threads for parallel tasks
 thr=84
-mem=512
 
 # input BAM data
 subreads=Ecoli_8plex_demo.barcoded.subreads.bam
@@ -75,10 +74,9 @@ samtools fasta ${basename}_ccs.bam > ccs_polished_reads.fasta
 Information about this step can be read at https://github.com/sanger-pathogens/circlator/wiki/Task:-all
 
 ```
+circ_thr=48
 circlator all \
-    --threads ${thr} \
-    --memory ${mem} \
-    --tmp-dir . \
+    --threads ${circ_thr} \
     raw_assembly.fasta \
     ccs_polished_reads.fasta \
     circlator_results
@@ -91,9 +89,7 @@ ln -s circlator_results/ circlator_asm.fasta
 
 ```
 circlator all --assembler canu \
-    --threads ${thr} \
-    --memory ${mem} \
-    --tmp-dir . \
+    --threads ${circ_thr} \
     polished_assembly.fasta \
     ccs_polished_reads.fasta \
     canu_circlator_results

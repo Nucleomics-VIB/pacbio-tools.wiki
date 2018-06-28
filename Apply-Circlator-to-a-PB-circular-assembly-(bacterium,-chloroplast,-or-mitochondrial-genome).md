@@ -114,6 +114,23 @@ We use here **minimap2** which is faster and considered good by the community.
 NB: The SAM generic output is piped to create directly a sorted BAM results (this may be heavy when your genome is large!).
 
 ```
+# align subreads
+minimap2 -x map-pb \
+    -a \
+    -t ${thr} \
+    circlator.fixstart.fasta \
+    subreads.fasta |
+    samtools view -u - |
+    samtools sort -o mapped-Ecoli_8plex_subreads.bam
+
+# pbbamify results
+pbbamify --input=mapped-Ecoli_8plex_subreads.bam \
+    --output=mapped-Ecoli_8plex_subreads.pb.bam \
+    circlator.fixstart.fasta \
+    Ecoli_8plex_demo.barcoded.subreads.bam &&
+    pbindex mapped-Ecoli_8plex_subreads.pb.bam
+
+# align CCS reads
 minimap2 -x map-pb \
     -a \
     -t ${thr} \

@@ -76,8 +76,8 @@ Information about this step can be read at https://github.com/sanger-pathogens/c
 
 ```
 circlator all \
-    --memory ${mem}\
     --threads ${thr} \
+    --memory ${mem} \
     --tmp-dir=. \
     raw_assembly.fasta \
     ccs_polished_reads.fasta \
